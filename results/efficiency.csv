@@ -1,4 +1,0 @@
-Model,Parameters,FP32 parameter memory (KiB),Median single-window inference (ms)
-Baseline ANN,80582,314.7734375,2.299022999977751
-Regularized ANN,80582,314.7734375,2.1884569998746883
-Attention-inspired ANN,88934,347.3984375,4.304948000026343
