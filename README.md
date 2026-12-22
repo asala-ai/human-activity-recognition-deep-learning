@@ -2,50 +2,70 @@
 
 ## Deep Learning Course Project – 2026
 
-**University:** University College of Applied Sciences (UCAS), Gaza, Palestine  
-**Major:** Data Science and Artificial Intelligence  
+**University:** University College of Applied Sciences (UCAS), Gaza, Palestine
+
+**Major:** Data Science and Artificial Intelligence
+
 **Course Instructor:** Dr. Shadi Abudalfa
 
 ## Project Overview
 
-This project investigates Human Activity Recognition (HAR) using smartphone accelerometer and gyroscope measurements. We develop and compare three artificial neural network architectures to classify six daily human activities.
+Human Activity Recognition (HAR) aims to identify daily human activities using smartphone accelerometer and gyroscope measurements.
 
-The main goal is to apply deep learning concepts studied throughout the course and investigate how regularization and attention-inspired feature weighting affect model performance and generalization.
+This project investigates how regularization and attention-inspired feature weighting affect the performance and generalization of artificial neural networks.
+
+We compare three models under a consistent experimental protocol to understand the relationship between model complexity and classification performance.
+
+## Objectives
+
+- Apply deep learning concepts studied throughout the course.
+- Develop neural networks for multiclass activity classification.
+- Investigate overfitting and regularization.
+- Evaluate the effect of attention-inspired feature weighting.
+- Compare models using multiple evaluation metrics.
+- Select and save the best-performing model based on validation performance.
 
 ## Dataset
 
-We use the UCI Human Activity Recognition Using Smartphones dataset.
+The project uses the UCI Human Activity Recognition Using Smartphones dataset.
 
-- 30 participants
-- 10,299 activity windows
-- 561 extracted features
-- 6 activity classes
+| Property | Value |
+|---|---:|
+| Participants | 30 |
+| Total activity windows | 10,299 |
+| Features | 561 |
+| Activity classes | 6 |
+| Training samples | 5,551 |
+| Validation samples | 1,801 |
+| Test samples | 2,947 |
 
 ### Activity Classes
 
-1. Walking
-2. Walking Upstairs
-3. Walking Downstairs
-4. Sitting
-5. Standing
-6. Laying
+- Walking
+- Walking Upstairs
+- Walking Downstairs
+- Sitting
+- Standing
+- Laying
 
 Dataset source: [UCI HAR Dataset](https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones)
 
-## Project Methodology
+## Methodology
 
 1. Dataset loading and exploration
 2. Data quality assessment
-3. Subject-aware training, validation, and test splitting
-4. Feature standardization using training data only
-5. Neural network design and implementation
+3. Subject-aware data splitting
+4. Feature standardization
+5. Neural network design
 6. Model training and validation
 7. Performance evaluation and error analysis
-8. Model selection and saving
+8. Final model selection and saving
+
+Participants do not overlap between the training, validation, and test partitions.
 
 ## Implemented Models
 
-| Model | Architecture |
+| Model | Description |
 |---|---|
 | Baseline ANN | Fully connected neural network |
 | Regularized ANN | ANN with dropout and early stopping |
@@ -54,29 +74,17 @@ Dataset source: [UCI HAR Dataset](https://archive.ics.uci.edu/dataset/240/human+
 ## Deep Learning Concepts Applied
 
 - Fully connected neural networks
-- ReLU and Softmax activation functions
+- ReLU and Softmax
 - Sparse categorical cross-entropy
-- Backpropagation and Adam optimization
+- Backpropagation
+- Adam optimization
 - He initialization
-- Dropout and early stopping
-- Overfitting and generalization
+- Dropout
+- Early stopping
 - Attention-inspired feature weighting
+- Overfitting and generalization
 
-## Evaluation Metrics
-
-- Accuracy
-- Macro Precision
-- Macro Recall
-- Macro F1-score
-- Cross-entropy loss
-- Confusion matrix
-- Trainable parameter count
-
-Model selection is based on validation performance rather than test performance.
-
-## Experimental Results
-
-The three models were evaluated using the same subject-aware data splitting and preprocessing protocol.
+## Final Experimental Results
 
 | Model | Validation Macro F1 | Test Accuracy | Test Macro F1 | Test Loss | Parameters |
 |---|---:|---:|---:|---:|---:|
@@ -84,11 +92,11 @@ The three models were evaluated using the same subject-aware data splitting and 
 | Regularized ANN | **97.23%** | **94.54%** | **94.53%** | **0.1776** | 80,582 |
 | Attention-inspired ANN | 96.37% | 93.18% | 93.04% | 0.2305 | 88,934 |
 
-### Model Performance Comparison
+### Performance Comparison
 
 ![Model Comparison](results/test_comparison.png)
 
-### Training and Validation Curves
+### Learning Curves
 
 ![Learning Curves](results/learning_curves.png)
 
@@ -96,37 +104,30 @@ The three models were evaluated using the same subject-aware data splitting and 
 
 ![Confusion Matrices](results/confusion_matrices.png)
 
-### Per-Class Performance
-
-![Per-Class F1 Score](results/per_class_f1.png)
-
 ## Key Findings
 
-- Regularized ANN achieved the best validation macro F1-score.
-- Dropout and early stopping improved generalization compared with the baseline in this experiment.
-- The attention-inspired model added 8,352 parameters without improving overall test performance.
-- Increasing model complexity does not necessarily improve classification performance.
-- Further experiments using different random seeds and subject-aware splits are needed to confirm the findings.
+- The Regularized ANN achieved the highest validation macro F1-score.
+- Regularization improved test performance compared with the baseline in this experiment.
+- The attention-inspired ANN increased model complexity without improving overall classification performance.
+- Model selection was based on validation performance, not test performance.
 
-## Final Model
+## Repository Structure
 
-The Regularized ANN was selected based on validation performance.
-
-The trained model, fitted feature scaler, and experimental configuration are available in the [models](models/) directory.
-
-Detailed evaluation results are available in the [results](results/) directory.
-
+- [notebooks](notebooks/) — Deep learning implementation
+- [results](results/) — Evaluation metrics and visualizations
+- [models](models/) — Trained model and reproducibility artifacts
+- requirements.txt — Required Python libraries
 
 ## Technologies
 
-- Python
-- TensorFlow / Keras
-- NumPy
-- Pandas
-- Scikit-learn
-- Matplotlib
-- Seaborn
-- Google Colab
+Python, TensorFlow, Keras, NumPy, Pandas, Scikit-learn, Matplotlib, Seaborn, and Google Colab.
+
+## Limitations and Future Work
+
+- Evaluate multiple random seeds and subject-aware splits.
+- Investigate generalization to new participants and independent datasets.
+- Explore temporal models using raw smartphone sensor signals.
+- Study regularization methods independently.
 
 ## Project Team
 
@@ -135,10 +136,10 @@ Detailed evaluation results are available in the [results](results/) directory.
 - Nada Ismail Abu Al-Khair
 - Baraa Bader Asleeh
 
-## Academic Purpose
-
-This project was developed for the Deep Learning course at UCAS. It emphasizes reproducible experiments, fair model comparison, and practical understanding of neural network design.
-
 ## Acknowledgments
 
 We thank Dr. Shadi Abudalfa for his guidance throughout the Deep Learning course.
+
+## Academic Purpose
+
+This project was developed as part of the Deep Learning course at UCAS, with an emphasis on practical understanding, reproducible experiments, and fair model comparison.
