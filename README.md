@@ -118,6 +118,8 @@ Participants do not overlap between the training, validation, and test partition
 - [models](models/) — Trained model and reproducibility artifacts
 - requirements.txt — Required Python libraries
 - [report](report/) — ACL research paper and Overleaf source
+- - [data](data/) — Dataset source, documentation, and preprocessing protocol
+    
 ## Technologies
 
 Python, TensorFlow, Keras, NumPy, Pandas, Scikit-learn, Matplotlib, Seaborn, and Google Colab.
