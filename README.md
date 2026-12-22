@@ -74,6 +74,49 @@ Dataset source: [UCI HAR Dataset](https://archive.ics.uci.edu/dataset/240/human+
 
 Model selection is based on validation performance rather than test performance.
 
+## Experimental Results
+
+The three models were evaluated using the same subject-aware data splitting and preprocessing protocol.
+
+| Model | Validation Macro F1 | Test Accuracy | Test Macro F1 | Test Loss | Parameters |
+|---|---:|---:|---:|---:|---:|
+| Baseline ANN | 94.89% | 94.13% | 94.08% | 0.2879 | 80,582 |
+| Regularized ANN | **97.23%** | **94.54%** | **94.53%** | **0.1776** | 80,582 |
+| Attention-inspired ANN | 96.37% | 93.18% | 93.04% | 0.2305 | 88,934 |
+
+### Model Performance Comparison
+
+![Model Comparison](results/test_comparison.png)
+
+### Training and Validation Curves
+
+![Learning Curves](results/learning_curves.png)
+
+### Confusion Matrices
+
+![Confusion Matrices](results/confusion_matrices.png)
+
+### Per-Class Performance
+
+![Per-Class F1 Score](results/per_class_f1.png)
+
+## Key Findings
+
+- Regularized ANN achieved the best validation macro F1-score.
+- Dropout and early stopping improved generalization compared with the baseline in this experiment.
+- The attention-inspired model added 8,352 parameters without improving overall test performance.
+- Increasing model complexity does not necessarily improve classification performance.
+- Further experiments using different random seeds and subject-aware splits are needed to confirm the findings.
+
+## Final Model
+
+The Regularized ANN was selected based on validation performance.
+
+The trained model, fitted feature scaler, and experimental configuration are available in the [models](models/) directory.
+
+Detailed evaluation results are available in the [results](results/) directory.
+
+
 ## Technologies
 
 - Python
